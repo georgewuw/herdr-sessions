@@ -15,8 +15,9 @@ herdr-app do layout.switch --name main >/dev/null 2>&1 || true
 # Remove only what is ours: a folder or layout the user put there since is left alone.
 if [ -e "$APP_HOME/layouts/$LAYOUT.json" ] && is_ours "$APP_HOME/layouts/$LAYOUT.json"; then
   rm -f "$APP_HOME/layouts/$LAYOUT.json" "$APP_HOME/layouts/.$LAYOUT.installed"
+  if [ -e "$APP_HOME/layouts/$PREVIEW" ]; then rm -f "$APP_HOME/layouts/$PREVIEW"; fi
 fi
-for m in "${MODS[@]}" "${LEGACY_MODS[@]}"; do
+for m in "${MODS[@]}"; do
   if [ -e "$APP_HOME/mods/$m" ] && is_ours "$APP_HOME/mods/$m"; then rm -rf "$APP_HOME/mods/$m"; fi
 done
 
@@ -33,6 +34,7 @@ restore() {
   done
 }
 restore "layouts/$LAYOUT.json"
+restore "layouts/$PREVIEW"
 for m in "${MODS[@]}"; do restore "mods/$m"; done
 
 echo "Done. Saved favorites and tags stay in shared.json (hs.favorites, hs.sessions.tags)."

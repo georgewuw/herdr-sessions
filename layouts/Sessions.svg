@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" width="440" height="240">
+  <!-- Sessions: the Big Dipper (Ursa Major) — bowl on the left, handle sweeping right.
+       No thin rules and no crispEdges: every shape here is a circle or a rounded line, so
+       smooth edges are what look right (thin 1-unit rules are what needed snapping).
+       Herdr draws the 1px border and 6px rounding around a picture itself, so this file
+       has neither, and it leaves the card's own background showing. -->
+  <g stroke="#cfceca" stroke-width="6" stroke-linecap="round" fill="none">
+    <!-- bowl: Dubhe (α) – Merak (β) – Phecda (γ) – Megrez (δ) – and back -->
+    <path d="M100 60 L86 170 L186 182 L196 80 Z"/>
+    <!-- handle: Megrez – Alioth (ε) – Mizar (ζ) – Alkaid (η) -->
+    <path d="M196 80 L280 62 L346 92 L406 140"/>
+  </g>
+
+  <g fill="#26262a">
+    <circle cx="100" cy="60" r="13"/>
+    <circle cx="86" cy="170" r="12"/>
+    <circle cx="186" cy="182" r="12"/>
+    <circle cx="196" cy="80" r="9"/>
+    <circle cx="280" cy="62" r="13"/>
+    <circle cx="346" cy="92" r="11"/>
+    <circle cx="406" cy="140" r="12"/>
+  </g>
+</svg>

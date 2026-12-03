@@ -190,6 +190,7 @@
     "color": "border"
   },
   "titlebar": "none",
+  "preview": "layouts/Sessions.svg",
   "traffic_lights": [
     12,
     16

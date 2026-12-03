@@ -36,11 +36,16 @@ bash /tmp/herdr-sessions/setup.sh
 运行后选 **1) Install**。也可以跳过菜单：`bash setup.sh install`。
 安装脚本先对每个 mod 跑 `herdr-app check`，通过了才动你的目录；同名文件会移到
 `~/.config/herdr-app/backups/<时间>/`（不放在 `mods/` 里，免得被当成 mod 加载），
-再把 `layouts/sessions.json` 和 3 个 mod 拷进 `~/.config/herdr-app`，最后切到 `sessions` 布局。装完点顶栏右侧按钮打开面板。
+再把 `layouts/Sessions.json`（连同 Settings 卡片用的图 `layouts/Sessions.svg`）和 3 个 mod 拷进
+`~/.config/herdr-app`，最后切到 `Sessions` 布局。装完点顶栏右侧按钮打开面板。
 
-手动安装也可以：把 `layouts/sessions.json` 拷到 `~/.config/herdr-app/layouts/`，
+手动安装也可以：把 `layouts/Sessions.json` 和 `layouts/Sessions.svg` 拷到 `~/.config/herdr-app/layouts/`，
 把 `mods/hs-*` 三个目录拷到 `~/.config/herdr-app/mods/`，然后
-`herdr-app do layout.switch --name sessions`。
+`herdr-app do layout.switch --name Sessions`。
+
+布局文件名就是 Herdr 设置的 LOOK 卡片上显示的名字（Herdr 只给它自带的 main / terminals / win98
+起了别名，其它布局照抄文件名，所以这里是大写的 `Sessions`）；卡片上的图由布局根节点的
+`"preview": "layouts/Sessions.svg"` 指定，换成自己的图改这一行就行。
 
 ### 依赖
 
@@ -69,7 +74,7 @@ bash setup.sh        # 选 2) Uninstall
 bash setup.sh uninstall   # 或直接卸载，不显示菜单
 ```
 
-只删 `layouts/sessions.json` 和你装进来的 3 个 mod（带 `.herdr-sessions` 标记的才删，你自己放的同名目录不动），
+只删 `layouts/Sessions.json`、`layouts/Sessions.svg` 和你装进来的 3 个 mod（带 `.herdr-sessions` 标记的才删，你自己放的同名目录不动），
 安装时备份过的原文件会还原。
 你收藏的目录、标签和视图设置留在 `shared.json` 的 `hs.favorites`、`hs.sessions.tags`、`hs.sessions.view` 里，想清就自己删。
 

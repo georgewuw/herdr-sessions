@@ -30,7 +30,10 @@ trap 'rm -rf "$STAGE"' EXIT
 
 echo "Installing into $APP_HOME"
 
-# Check the new mods where they stand before touching anything installed.
+# Check what we bring where it stands before touching anything installed.
+for f in "$HERE/layouts/$LAYOUT.json" "$HERE/layouts/$PREVIEW"; do
+  [ -f "$f" ] || die "$f is missing; nothing was changed."
+done
 for m in "${MODS[@]}"; do
   out="$(herdr-app check "$HERE/mods/$m" 2>&1)" || { echo "$out" >&2; die "mod $m failed 'herdr-app check'; nothing was changed."; }
 done
@@ -52,14 +55,11 @@ backup() {
 
 mkdir -p "$APP_HOME/layouts" "$APP_HOME/mods"
 backup "$APP_HOME/layouts/$LAYOUT.json" "layouts/$LAYOUT.json"
+backup "$APP_HOME/layouts/$PREVIEW" "layouts/$PREVIEW"
 for m in "${MODS[@]}"; do backup "$APP_HOME/mods/$m" "mods/$m"; done
 
-# Mods this project used to ship: ours, so just removed.
-for m in "${LEGACY_MODS[@]}"; do
-  [ -e "$APP_HOME/mods/$m" ] && rm -rf "$APP_HOME/mods/$m" && echo "  removed old mod $m"
-done
-
 cp "$HERE/layouts/$LAYOUT.json" "$APP_HOME/layouts/"
+cp "$HERE/layouts/$PREVIEW" "$APP_HOME/layouts/"
 for m in "${MODS[@]}"; do
   # Only the mod's own files: the .d.ts and jsconfig.json beside them are written by Herdr.
   mkdir -p "$APP_HOME/mods/$m"

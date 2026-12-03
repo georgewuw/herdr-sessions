@@ -36,7 +36,7 @@ on top, a status bar below. Colours and type are the theme's. The differences:
 
 ## Built from
 
-`layouts/sessions.json` is a copy of Herdr's own `layouts/main.json` with **three changes**. Everything
+`layouts/Sessions.json` is a copy of Herdr's own `layouts/main.json` with **four changes**. Everything
 else (sizes, colours, the sidebar, the terminal pane, the status bar) is whatever `main.json` has, so start
 from the current `main.json` and make only these:
 
@@ -44,6 +44,10 @@ from the current `main.json` and make only these:
 2. The `panel-body` stack gets two more children, after `files` and `changes`: a block `sessions` →
    mod `hs-sessions` and a block `favorites` → mod `hs-favorites`.
 3. `panel-body` is `active: "sessions"` instead of `"files"`.
+4. The root gets `"preview": "layouts/Sessions.svg"`, the picture Herdr's settings card draws for this
+   layout, and `layouts/Sessions.svg` ships beside it (`scripts/install.sh` copies both). The file is
+   capitalised on purpose: settings shows a shipped layout's own label (`main` → Herdr, `win98` → Herdr 98)
+   and for every other layout the file name exactly, so `Sessions` is the card's title.
 
 Three mods, each `"place": "none"` with `// @ts-nocheck` on line 1:
 
@@ -138,7 +142,7 @@ not vendored, not patched.
 
 ## Done when
 
-- `herdr-app check` passes for the three mods, and `herdr-app do layout.switch --name sessions` shows the
+- `herdr-app check` passes for the three mods, and `herdr-app do layout.switch --name Sessions` shows the
   layout with nothing in `herdr-app status`'s `errors`.
 - Each panel button opens its panel and collapses it on a second click, and a space reopens the panel it
   last had.
